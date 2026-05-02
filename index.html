@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overnight Status - Sigma Fleet</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+    }
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { background: #09090b; color: #fafafa; font-family: 'Inter', system-ui, sans-serif; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+  .glow-green { box-shadow: 0 0 20px rgba(16,185,129,0.1), inset 0 1px 0 rgba(16,185,129,0.1); }
+  .glow-amber { box-shadow: 0 0 20px rgba(245,158,11,0.1), inset 0 1px 0 rgba(245,158,11,0.1); }
+  .glow-red { box-shadow: 0 0 20px rgba(239,68,68,0.1), inset 0 1px 0 rgba(239,68,68,0.1); }
+  .glow-blue { box-shadow: 0 0 20px rgba(59,130,246,0.1), inset 0 1px 0 rgba(59,130,246,0.1); }
+  .glow-purple { box-shadow: 0 0 20px rgba(139,92,246,0.1), inset 0 1px 0 rgba(139,92,246,0.1); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .dot-ok { background: #10b981; box-shadow: 0 0 8px rgba(16,185,129,0.6); }
+  .dot-info { background: #3b82f6; box-shadow: 0 0 8px rgba(59,130,246,0.6); }
+  .dot-warn { background: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.6); }
+  .dot-critical { background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.6); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .card { animation: fadeIn 0.4s ease-out both; }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.2s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.3s; }
+  .gradient-text {
+    background: linear-gradient(135deg, #60a5fa, #a78bfa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-number { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+<div class="max-w-6xl mx-auto space-y-6 pb-12">
+
+<div class="flex items-center justify-between">
+  <div>
+    <h1 class="text-3xl md:text-4xl font-extrabold gradient-text">Overnight Status</h1>
+    <p class="text-zinc-500 text-sm mt-1">May 1 ~9 PM CT to May 2 ~10:46 AM CT</p>
+  </div>
+  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border bg-purple-500/20 text-purple-400 border-purple-500/30">SNAPSHOT</span>
+</div>
+
+<div class="card bg-gradient-to-br from-zinc-900 via-zinc-900 to-blue-950/30 border border-blue-500/20 rounded-xl p-5 glow-blue">
+  <div class="flex items-start gap-3">
+    <span class="text-4xl">&#127769;</span>
+    <div>
+      <h2 class="text-lg font-bold text-white mb-3">TL;DR</h2>
+      <div class="space-y-2 text-sm">
+        <p class="text-emerald-300"><strong>6 tasks completed</strong> - Codex admin rollout: kanban, SLO, thread audit, dashboards, Gemini audit, QA checkpoints</p>
+        <p class="text-amber-300"><strong>5 tasks blocked</strong> - Codex control plane hit circuit breaker; 4 sub-agents exited code 1</p>
+        <p class="text-blue-300"><strong>8 automated reports</strong> ran on schedule - chart audit, PHI scan, email digests, autoDream, advisory council, token costs</p>
+        <p class="text-amber-300"><strong>6 agent escalations</strong> - trading, marketing, gemini, clinical, financial silence periods; 2 zombie restarts</p>
+        <p class="text-red-300"><strong>Quota hit 102%</strong> at 23:15 CT - rickbars account breached 5h window limit</p>
+        <p class="text-purple-300"><strong>2 infra fixes</strong> today - Sigma duplicate-process loop patched, Bun poller death pattern identified</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+  <div class="card bg-zinc-900 border border-zinc-800 rounded-xl p-4">
+    <div class="flex items-center justify-between"><div><p class="text-xs text-zinc-500 uppercase tracking-wide">Completed</p><p class="text-3xl font-bold mt-1 text-emerald-400 stat-number">6</p></div><span class="text-3xl opacity-60">&#9989;</span></div>
+  </div>
+  <div class="card bg-zinc-900 border border-zinc-800 rounded-xl p-4">
+    <div class="flex items-center justify-between"><div><p class="text-xs text-zinc-500 uppercase tracking-wide">Blocked</p><p class="text-3xl font-bold mt-1 text-amber-400 stat-number">5</p></div><span class="text-3xl opacity-60">&#9888;&#65039;</span></div>
+  </div>
+  <div class="card bg-zinc-900 border border-zinc-800 rounded-xl p-4">
+    <div class="flex items-center justify-between"><div><p class="text-xs text-zinc-500 uppercase tracking-wide">Reports</p><p class="text-3xl font-bold mt-1 text-blue-400 stat-number">8</p></div><span class="text-3xl opacity-60">&#128202;</span></div>
+  </div>
+  <div class="card bg-zinc-900 border border-zinc-800 rounded-xl p-4">
+    <div class="flex items-center justify-between"><div><p class="text-xs text-zinc-500 uppercase tracking-wide">Escalations</p><p class="text-3xl font-bold mt-1 text-red-400 stat-number">6</p></div><span class="text-3xl opacity-60">&#128680;</span></div>
+  </div>
+  <div class="card bg-zinc-900 border border-zinc-800 rounded-xl p-4">
+    <div class="flex items-center justify-between"><div><p class="text-xs text-zinc-500 uppercase tracking-wide">Tool Calls</p><p class="text-3xl font-bold mt-1 text-purple-400 stat-number">5,428</p></div><span class="text-3xl opacity-60">&#128295;</span></div>
+  </div>
+</div>
+
+<div class="card bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+  <h3 class="text-lg font-bold text-white mb-4">&#128256; Task Flow - Overnight Pipeline</h3>
+  <svg viewBox="0 0 720 320" class="w-full" style="max-height:350px">
+    <defs>
+      <filter id="glow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="eg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.5"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.5"/></linearGradient>
+    </defs>
+    <line x1="115" y1="26" x2="165" y2="26" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="305" y1="26" x2="355" y2="26" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="495" y1="26" x2="545" y2="26" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <g filter="url(#glow)"><rect x="10" y="10" width="105" height="32" rx="8" fill="#27272a" stroke="#52525b" stroke-width="1.5"/><text x="62" y="30" text-anchor="middle" fill="#a1a1aa" font-size="11" font-weight="600">9 PM CT</text></g>
+    <g filter="url(#glow)"><rect x="165" y="10" width="140" height="32" rx="8" fill="rgba(30,58,138,0.5)" stroke="rgba(59,130,246,0.4)" stroke-width="1.5"/><text x="235" y="30" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="500">Fleet Watchdog</text></g>
+    <g filter="url(#glow)"><rect x="355" y="10" width="140" height="32" rx="8" fill="rgba(120,53,15,0.5)" stroke="rgba(245,158,11,0.4)" stroke-width="1.5"/><text x="425" y="30" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="500">6 Escalations</text></g>
+    <g filter="url(#glow)"><rect x="545" y="10" width="140" height="32" rx="8" fill="rgba(120,53,15,0.5)" stroke="rgba(245,158,11,0.4)" stroke-width="1.5"/><text x="615" y="30" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="500">2 Zombie Restarts</text></g>
+
+    <line x1="115" y1="106" x2="165" y2="106" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="305" y1="106" x2="355" y2="106" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="495" y1="106" x2="545" y2="106" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <g filter="url(#glow)"><rect x="10" y="90" width="105" height="32" rx="8" fill="#27272a" stroke="#52525b" stroke-width="1.5"/><text x="62" y="110" text-anchor="middle" fill="#a1a1aa" font-size="11" font-weight="600">Midnight</text></g>
+    <g filter="url(#glow)"><rect x="165" y="90" width="140" height="32" rx="8" fill="rgba(6,78,59,0.5)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/><text x="235" y="110" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="500">Chart Audit</text></g>
+    <g filter="url(#glow)"><rect x="355" y="90" width="140" height="32" rx="8" fill="rgba(6,78,59,0.5)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/><text x="425" y="110" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="500">PHI Scan</text></g>
+    <g filter="url(#glow)"><rect x="545" y="90" width="140" height="32" rx="8" fill="rgba(6,78,59,0.5)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/><text x="615" y="110" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="500">Email Digest</text></g>
+
+    <line x1="115" y1="186" x2="165" y2="186" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="305" y1="186" x2="355" y2="186" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="495" y1="186" x2="545" y2="186" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <g filter="url(#glow)"><rect x="10" y="170" width="105" height="32" rx="8" fill="#27272a" stroke="#52525b" stroke-width="1.5"/><text x="62" y="190" text-anchor="middle" fill="#a1a1aa" font-size="11" font-weight="600">8 AM CT</text></g>
+    <g filter="url(#glow)"><rect x="165" y="170" width="140" height="32" rx="8" fill="rgba(6,78,59,0.5)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/><text x="235" y="190" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="500">autoDream</text></g>
+    <g filter="url(#glow)"><rect x="355" y="170" width="140" height="32" rx="8" fill="rgba(6,78,59,0.5)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/><text x="425" y="190" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="500">Advisory Council</text></g>
+    <g filter="url(#glow)"><rect x="545" y="170" width="140" height="32" rx="8" fill="rgba(6,78,59,0.5)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/><text x="615" y="190" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="500">Token Report</text></g>
+
+    <line x1="115" y1="266" x2="165" y2="266" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="305" y1="266" x2="355" y2="266" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="495" y1="266" x2="545" y2="266" stroke="url(#eg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <g filter="url(#glow)"><rect x="10" y="250" width="105" height="32" rx="8" fill="#27272a" stroke="#52525b" stroke-width="1.5"/><text x="62" y="270" text-anchor="middle" fill="#a1a1aa" font-size="11" font-weight="600">10 AM+ CT</text></g>
+    <g filter="url(#glow)"><rect x="165" y="250" width="140" height="32" rx="8" fill="rgba(6,78,59,0.5)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/><text x="235" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="500">Codex Rollout (6)</text></g>
+    <g filter="url(#glow)"><rect x="355" y="250" width="140" height="32" rx="8" fill="rgba(6,78,59,0.5)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/><text x="425" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="500">Sigma DUP Fix</text></g>
+    <g filter="url(#glow)"><rect x="545" y="250" width="140" height="32" rx="8" fill="rgba(120,53,15,0.5)" stroke="rgba(245,158,11,0.4)" stroke-width="1.5"/><text x="615" y="270" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="500">Bun Poller Fix</text></g>
+
+    <line x1="62" y1="42" x2="62" y2="90" stroke="#3f3f46" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="62" y1="122" x2="62" y2="170" stroke="#3f3f46" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="62" y1="202" x2="62" y2="250" stroke="#3f3f46" stroke-width="1" stroke-dasharray="3 3"/>
+  </svg>
+  <div class="flex gap-6 mt-3 text-xs text-zinc-500 justify-center flex-wrap">
+    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded" style="background:rgba(6,78,59,0.5);border:1px solid rgba(16,185,129,0.4)"></span> Done</span>
+    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded" style="background:rgba(120,53,15,0.5);border:1px solid rgba(245,158,11,0.4)"></span> Warning</span>
+    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded" style="background:rgba(30,58,138,0.5);border:1px solid rgba(59,130,246,0.4)"></span> Process</span>
+    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-zinc-800 border border-zinc-600"></span> Time</span>
+  </div>
+</div>
+
+<div>
+  <h3 class="text-lg font-bold text-white mb-3">&#9989; Completed Tasks</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div class="card bg-gradient-to-br from-zinc-900 to-emerald-950/20 border border-emerald-500/20 rounded-xl p-4 glow-green">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-emerald-300">Kanban source of truth for Ralph loop</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-emerald-500/20 text-emerald-400 border-emerald-500/30">infra</span></div>
+      <p class="text-xs text-zinc-400">Reseeded by Codex admin rollout</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">RALPH-KANBAN-OPERATING-LOOP-20260430</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-emerald-950/20 border border-emerald-500/20 rounded-xl p-4 glow-green">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-emerald-300">Semantic fleet responsiveness SLO</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-emerald-500/20 text-emerald-400 border-emerald-500/30">infra</span></div>
+      <p class="text-xs text-zinc-400">Process health to semantic SLO upgrade</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">FLEET-RESPONSIVENESS-SLO-20260430</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-emerald-950/20 border border-emerald-500/20 rounded-xl p-4 glow-green">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-emerald-300">Thread ownership audit and routing</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-emerald-500/20 text-emerald-400 border-emerald-500/30">ops</span></div>
+      <p class="text-xs text-zinc-400">Unanswered channels routed</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">THREAD-OWNERSHIP-AUDIT-20260430</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-emerald-950/20 border border-emerald-500/20 rounded-xl p-4 glow-green">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-emerald-300">Staff dashboard recovery</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-emerald-500/20 text-emerald-400 border-emerald-500/30">ops</span></div>
+      <p class="text-xs text-zinc-400">Staff deliverables recovered with proof</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">DASHBOARD-STAFF-RECOVERY-20260430</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-emerald-950/20 border border-emerald-500/20 rounded-xl p-4 glow-green">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-emerald-300">Gemini audit of Codex-admin rollout</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-emerald-500/20 text-emerald-400 border-emerald-500/30">security</span></div>
+      <p class="text-xs text-zinc-400">Independent audit + fleet priority review</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">GEMINI-AUDIT-CODEX-ADMIN-20260430</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-emerald-950/20 border border-emerald-500/20 rounded-xl p-4 glow-green">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-emerald-300">QA completion checkpoint template</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-emerald-500/20 text-emerald-400 border-emerald-500/30">qa</span></div>
+      <p class="text-xs text-zinc-400">Verification criteria for all board work</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">QA-COMPLETION-CHECKPOINTS-20260430</p>
+    </div>
+  </div>
+</div>
+
+<div>
+  <h3 class="text-lg font-bold text-white mb-3">&#9888;&#65039; Blocked Tasks</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div class="card bg-gradient-to-br from-zinc-900 to-red-950/20 border border-red-500/30 rounded-xl p-4 glow-red">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-white">Codex admin control plane</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-red-500/20 text-red-400 border-red-500/30">high</span></div>
+      <p class="text-xs text-zinc-400">Ralph loop circuit breaker: failed 3 consecutive times</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">CODEX-ADMIN-CONTROL-PLANE-20260430</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-red-950/20 border border-red-500/30 rounded-xl p-4 glow-red">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-white">Clinical bot 84h silence</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-red-500/20 text-red-400 border-red-500/30">high</span></div>
+      <p class="text-xs text-zinc-400">Sub-agent exited code 1 without ledger update</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">P0-1</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-amber-950/20 border border-amber-500/30 rounded-xl p-4 glow-amber">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-white">Open Evidence bridge</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-amber-500/20 text-amber-400 border-amber-500/30">medium</span></div>
+      <p class="text-xs text-zinc-400">Sub-agent exited code 1 - manual review needed</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">P1-3</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-amber-950/20 border border-amber-500/30 rounded-xl p-4 glow-amber">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-white">Scribe thread confusion</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-amber-500/20 text-amber-400 border-amber-500/30">medium</span></div>
+      <p class="text-xs text-zinc-400">Sub-agent exited code 1 - manual review needed</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">P1-7</p>
+    </div>
+    <div class="card bg-gradient-to-br from-zinc-900 to-yellow-950/10 border border-yellow-500/20 rounded-xl p-4">
+      <div class="flex items-start justify-between mb-1"><h4 class="text-sm font-semibold text-white">PDMP automation</h4><span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border bg-zinc-500/20 text-zinc-400 border-zinc-500/30">low</span></div>
+      <p class="text-xs text-zinc-400">Sub-agent exited code 1 - manual review needed</p>
+      <p class="text-xs text-zinc-600 mt-1 font-mono">P2-5</p>
+    </div>
+  </div>
+</div>
+
+<div class="card bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+  <h3 class="text-lg font-bold text-white mb-4">&#128203; Automated Reports (overnight)</h3>
+  <div class="space-y-2">
+    <div class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"><span class="text-xl">&#127973;</span><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-sm font-medium text-zinc-200">Chart Audit</span><span class="text-xs text-zinc-500 font-mono">23:00 CT</span></div><p class="text-xs text-zinc-400 truncate">15 unsigned notes - 7 ready to sign, 6 empty</p></div></div>
+    <div class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"><span class="text-xl">&#128274;</span><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-sm font-medium text-zinc-200">PHI Scan</span><span class="text-xs text-zinc-500 font-mono">03:03 CT</span></div><p class="text-xs text-zinc-400 truncate">Full workspace scan - 20,258 matches tracked</p></div></div>
+    <div class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"><span class="text-xl">&#128236;</span><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-sm font-medium text-zinc-200">Email Digest (02:00)</span><span class="text-xs text-zinc-500 font-mono">02:00 CT</span></div><p class="text-xs text-zinc-400 truncate">15 emails - 0 critical, 10 yellow, 5 green</p></div></div>
+    <div class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"><span class="text-xl">&#128236;</span><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-sm font-medium text-zinc-200">Email Digest (08:00)</span><span class="text-xs text-zinc-500 font-mono">08:00 CT</span></div><p class="text-xs text-zinc-400 truncate">15 emails - 0 critical, 10 yellow, 5 green</p></div></div>
+    <div class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"><span class="text-xl">&#129504;</span><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-sm font-medium text-zinc-200">autoDream Housekeeper</span><span class="text-xs text-zinc-500 font-mono">09:00 CT</span></div><p class="text-xs text-zinc-400 truncate">195 memory files, 1 indexed, RAG ingest success</p></div></div>
+    <div class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"><span class="text-xl">&#128176;</span><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-sm font-medium text-zinc-200">Token Cost Report</span><span class="text-xs text-zinc-500 font-mono">11:00 CT</span></div><p class="text-xs text-zinc-400 truncate">5,428 tool calls - $287.63 (Opus) / $57.53 (Sonnet)</p></div></div>
+    <div class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"><span class="text-xl">&#128202;</span><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-sm font-medium text-zinc-200">Advisory Council</span><span class="text-xs text-zinc-500 font-mono">10:00 CT</span></div><p class="text-xs text-zinc-400 truncate">10 active tasks, 7 blocked. System healthy: 53% disk, 0.07 load</p></div></div>
+    <div class="flex items-center gap-3 py-2.5 px-3 rounded-lg bg-zinc-800/50 hover:bg-zinc-800 transition-colors"><span class="text-xl">&#128179;</span><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-sm font-medium text-zinc-200">Financial Auto-Improve</span><span class="text-xs text-zinc-500 font-mono">11:30 CT</span></div><p class="text-xs text-zinc-400 truncate">206 members, 17 unpaid, $4,043 past due, 5 failed payments</p></div></div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+  <div class="card bg-zinc-900 border border-amber-500/20 rounded-xl p-5 glow-amber">
+    <h3 class="text-lg font-bold text-white mb-3">&#128179; Bills - Upcoming</h3>
+    <div class="space-y-2">
+      <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-zinc-800/50"><span class="text-sm font-medium text-red-400">Spruce Health</span><div class="flex items-center gap-4 text-sm"><span class="text-zinc-300 font-mono">$258</span><span class="text-xs text-red-400">Today (May 2)</span></div></div>
+      <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-zinc-800/50"><span class="text-sm font-medium text-amber-400">Twilio</span><div class="flex items-center gap-4 text-sm"><span class="text-zinc-300 font-mono">$20</span><span class="text-xs text-amber-400">Tomorrow</span></div></div>
+      <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-zinc-800/50"><span class="text-sm font-medium text-yellow-400">Atlassian Jira</span><div class="flex items-center gap-4 text-sm"><span class="text-zinc-300 font-mono">$102</span><span class="text-xs text-yellow-400">May 5</span></div></div>
+      <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-zinc-800/50"><span class="text-sm font-medium text-zinc-400">Meemic Insurance</span><div class="flex items-center gap-4 text-sm"><span class="text-zinc-300 font-mono">TBD</span><span class="text-xs text-zinc-400">May 7</span></div></div>
+      <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-zinc-800/50"><span class="text-sm font-medium text-zinc-400">Home Rent Zelle</span><div class="flex items-center gap-4 text-sm"><span class="text-zinc-300 font-mono">$1,750</span><span class="text-xs text-zinc-400">May 7</span></div></div>
+    </div>
+  </div>
+  <div class="space-y-3">
+    <div class="card bg-zinc-900 border border-purple-500/20 rounded-xl p-4 glow-purple">
+      <p class="text-xs text-zinc-500 uppercase tracking-wide">24h Cost (Opus)</p>
+      <p class="text-3xl font-bold text-purple-400 mt-1 stat-number">$287.63</p>
+      <p class="text-xs text-zinc-500 mt-1">5,428 tool calls | 9.5M input tokens</p>
+    </div>
+    <div class="card bg-zinc-900 border border-blue-500/20 rounded-xl p-4 glow-blue">
+      <p class="text-xs text-zinc-500 uppercase tracking-wide">7-Day Cost (Opus)</p>
+      <p class="text-3xl font-bold text-blue-400 mt-1 stat-number">$1,852.90</p>
+      <p class="text-xs text-zinc-500 mt-1">39,607 tool calls | 47.2M input tokens</p>
+    </div>
+    <div class="card bg-zinc-900 border border-emerald-500/20 rounded-xl p-4 glow-green">
+      <p class="text-xs text-zinc-500 uppercase tracking-wide">Members / Past Due</p>
+      <p class="text-3xl font-bold text-emerald-400 mt-1 stat-number">206</p>
+      <p class="text-xs text-zinc-500 mt-1">17 unpaid | $4,043 past due | 5 failed payments</p>
+    </div>
+  </div>
+</div>
+
+<div class="card bg-zinc-900 border border-blue-500/20 rounded-xl p-5 glow-blue">
+  <h3 class="text-lg font-bold text-white mb-4">&#127973; Chart Audit (May 1)</h3>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="text-center p-3 rounded-lg bg-zinc-800/50"><p class="text-3xl font-bold text-zinc-200 stat-number">15</p><p class="text-xs text-zinc-500 mt-1">Total Unsigned</p></div>
+    <div class="text-center p-3 rounded-lg bg-emerald-950/30"><p class="text-3xl font-bold text-emerald-400 stat-number">7</p><p class="text-xs text-zinc-500 mt-1">Ready to Sign</p></div>
+    <div class="text-center p-3 rounded-lg bg-amber-950/30"><p class="text-3xl font-bold text-amber-400 stat-number">2</p><p class="text-xs text-zinc-500 mt-1">Needs Content</p></div>
+    <div class="text-center p-3 rounded-lg bg-red-950/30"><p class="text-3xl font-bold text-red-400 stat-number">6</p><p class="text-xs text-zinc-500 mt-1">Empty</p></div>
+  </div>
+</div>
+
+<div class="card bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+  <h3 class="text-lg font-bold text-white mb-4">&#9201;&#65039; Activity Timeline</h3>
+  <div class="space-y-0">
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">21:50</span><span class="text-sm text-amber-300">Trading agent silent 138min - escalation triggered</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-critical"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">22:00</span><span class="text-sm text-red-300">Quota CRITICAL: rickbars at 99% (2475/2500 events)</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">22:00</span><span class="text-sm text-amber-300">Marketing agent silent 236min - escalation triggered</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">22:01</span><span class="text-sm text-amber-300">Zombie: blobbie auto-restarted after 31min idle</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">22:10</span><span class="text-sm text-amber-300">Gemini agent silent 272min - escalation triggered</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-critical"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">22:40</span><span class="text-sm text-red-300">Clinical agent silent 1724min (!!) - escalation</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-info"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">23:00</span><span class="text-sm text-blue-300">Chart audit completed - 15 unsigned notes found</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-ok"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">23:10</span><span class="text-sm text-emerald-300">Financial agent came alive - acknowledged silence</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-critical"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">23:15</span><span class="text-sm text-red-300">Quota CRITICAL: rickbars at 102% (2566/2500)</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">23:32</span><span class="text-sm text-amber-300">Zombie: blobbie auto-restarted again</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-critical"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">23:40</span><span class="text-sm text-red-300">Clinical agent silent 1784min - still down</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">00:00</span><span class="text-sm text-amber-300">Marketing silent 356min - overnight escalation</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">00:10</span><span class="text-sm text-amber-300">Gemini silent 392min - overnight continues</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-info"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">02:00</span><span class="text-sm text-blue-300">Email digest #1 delivered to thread 64</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-ok"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">03:03</span><span class="text-sm text-emerald-300">PHI scan completed - full workspace sweep</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-info"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">08:00</span><span class="text-sm text-blue-300">Email digest #2 delivered to thread 64</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-ok"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">09:00</span><span class="text-sm text-emerald-300">autoDream housekeeper - memory cleanup</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-info"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">10:00</span><span class="text-sm text-blue-300">Advisory council report generated</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-info"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">11:00</span><span class="text-sm text-blue-300">Token cost report - $287 / 24h</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">12:30</span><span class="text-sm text-amber-300">Financial bill alerts - Spruce $258 due today</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-ok"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">13:00</span><span class="text-sm text-emerald-300">Codex admin rollout - 6 tasks reseeded DONE</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">15:10</span><span class="text-sm text-amber-300">Sigma duplicate-process loop detected + patched</span></div>
+    <div class="flex items-start gap-3 py-1.5"><div class="flex flex-col items-center mt-1"><div class="dot dot-warn"></div><div class="w-px bg-zinc-800" style="min-height:12px"></div></div><span class="text-xs text-zinc-500 font-mono w-12 shrink-0 mt-0.5">15:33</span><span class="text-sm text-amber-300">Bun poller BUN_DEAD - watchdog handled correctly</span></div>
+  </div>
+</div>
+
+<div class="text-center text-xs text-zinc-600 pt-4 border-t border-zinc-800">
+  Generated by Einstein (Opus 4.6) | 2026-05-02 | Lotus Direct Care | Sigma Agent Fleet
+</div>
+
+</div>
+</body>
+</html>
